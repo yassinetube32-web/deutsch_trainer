@@ -32,7 +32,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final List<ErrorEntry> _allErrors = [];
 
-  final List> levels = const [
+  final levels = const [
     {
       'code': 'A1',
       'title': 'الأساسيات والحياة اليومية',
