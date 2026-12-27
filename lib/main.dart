@@ -149,6 +149,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemCount: levels.length,
                   itemBuilder: (context, index) {
                     final item = levels[index];
+                    final code = item['code'] as String;
+                    final title = item['title'] as String;
+                    final subtitle = item['subtitle'] as String;
+                    final progress = (item['progress'] as num).toDouble();
+                    final color = item['color'] as Color;
+
                     return Card(
                       elevation: 0,
                       margin: const EdgeInsets.only(bottom: 12),
@@ -163,9 +169,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         leading: CircleAvatar(
                           radius: 26,
-                          backgroundColor: item['color'],
+                          backgroundColor: color,
                           child: Text(
-                            item['code'],
+                            code,
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
@@ -173,28 +179,28 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         title: Text(
-                          item['title'],
+                          title,
                           style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                         subtitle: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const SizedBox(height: 4),
-                            Text(item['subtitle']),
+                            Text(subtitle),
                             const SizedBox(height: 8),
                             ClipRRect(
                               borderRadius: BorderRadius.circular(6),
                               child: LinearProgressIndicator(
-                                value: item['progress'],
+                                value: progress,
                                 minHeight: 6,
                                 backgroundColor: Colors.grey.shade200,
-                                color: item['color'],
+                                color: color,
                               ),
                             ),
                           ],
                         ),
                         trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                        onTap: () => _openLevel(item['code'] as String),
+                        onTap: () => _openLevel(code),
                       ),
                     );
                   },
@@ -207,4 +213,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
- 
