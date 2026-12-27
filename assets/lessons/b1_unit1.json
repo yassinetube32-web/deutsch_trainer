@@ -1,0 +1,57 @@
+{
+  "unit_id": "b1_u01",
+  "level": "B1",
+  "title": "Verben mit Präpositionen & Begründung",
+  "lessons": [
+    {
+      "id": "b1_u01_l01",
+      "title": "sich freuen auf vs. sich freuen über",
+      "steps": [
+        {
+          "type": "context",
+          "text_de": "Ich freue mich auf die Prüfung, weil ich mich gut darauf vorbereitet habe.",
+          "text_ar": "أنا متحمس للامتحان لأنني استعددت له جيداً."
+        },
+        {
+          "type": "rule_card",
+          "focus": "auf (+ Akk.) vs. über (+ Akk.)",
+          "summary_ar": "auf للمستقبل المتوقع، وüber لشيء حدث الآن أو في الماضي."
+        },
+        {
+          "type": "exercise",
+          "format": "fill_blank",
+          "prompt": "Ich warte schon seit zehn Minuten ___ den Bus.",
+          "options": ["auf", "für", "über", "an"],
+          "answer": "auf",
+          "error_category": "verb_prep",
+          "explanation_ar": "الفعل warten يأتي مع حرف الجر auf + Akkusativ."
+        }
+      ]
+    },
+    {
+      "id": "b1_u01_l02",
+      "title": "teilnehmen an (+ Dat.)",
+      "steps": [
+        {
+          "type": "context",
+          "text_de": "Morgen nehme ich an einer Fortbildung teil.",
+          "text_ar": "غداً سأشارك في دورة تدريبية."
+        },
+        {
+          "type": "rule_card",
+          "focus": "teilnehmen an + Dativ",
+          "summary_ar": "المشاركة في اجتماع أو دورة تستخدم an مع حالة Dativ."
+        },
+        {
+          "type": "exercise",
+          "format": "fill_blank",
+          "prompt": "Er nimmt regelmäßig ___ der Besprechung teil.",
+          "options": ["an", "in", "mit", "bei"],
+          "answer": "an",
+          "error_category": "verb_prep",
+          "explanation_ar": "teilnehmen يأخذ an + Dativ (der Besprechung ← die Besprechung)."
+        }
+      ]
+    }
+  ]
+}
