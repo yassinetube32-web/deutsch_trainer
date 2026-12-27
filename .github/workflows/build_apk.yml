@@ -24,6 +24,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          cache: true
 
       - name: Generate Android platform files if missing
         run: |
@@ -31,14 +32,26 @@ jobs:
             flutter create --platforms=android --org com.yassine.deutschtrainer --project-name deutsch_trainer .
           fi
 
+      - name: Ensure Android SDK & NDK / Gradle compatibility
+        run: |
+          flutter doctor -v
+          yes | flutter doctor --android-licenses || true
+
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build release APK
-        run: flutter build apk --release
+      - name: Build release APK (with diagnostics on failure)
+        run: |
+          if ! flutter build apk --release; then
+            echo "=== Retrying with stacktrace for root cause ==="
+            flutter build apk --release --stacktrace || true
+            exit 1
+          fi
 
       - name: Upload APK artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: deutsch-trainer-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+ 
