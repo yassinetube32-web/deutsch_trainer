@@ -1,0 +1,13 @@
+name: deutsch_trainer
+description: A1 to B1+ German learning app with SRS and error logging.
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/lessons/b1_unit1.json
