@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'core/srs/sm2.dart';
+import 'features/lesson_player/lesson_screen.dart';
 
 void main() => runApp(const DeutschTrainerApp());
 
@@ -20,8 +22,15 @@ class DeutschTrainerApp extends StatelessWidget {
   }
 }
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final List<ErrorEntry> _allErrors = [];
 
   final List> levels = const [
     {
@@ -54,6 +63,24 @@ class HomeScreen extends StatelessWidget {
     },
   ];
 
+  Future<void> _openLevel(String code) async {
+    final result = await Navigator.push<List<ErrorEntry>>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => LessonScreen(level: code),
+      ),
+    );
+
+    if (result != null && result.isNotEmpty && mounted) {
+      setState(() => _allErrors.addAll(result));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('تم حفظ ${result.length} خطأ في سجل المراجعة ($code).'),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -67,13 +94,22 @@ class HomeScreen extends StatelessWidget {
           centerTitle: true,
           backgroundColor: Colors.white,
           elevation: 0,
+          actions: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Center(
+                child: Chip(
+                  label: Text('سجل الأخطاء: ${_allErrors.length}'),
+                ),
+              ),
+            ),
+          ],
         ),
         body: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // بطاقة ترحيبية سريعة
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(18),
@@ -96,7 +132,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 6),
                     Text(
-                      'هدف اليوم: درس واحد + مراجعة 5 أخطاء شائعة',
+                      'هدف اليوم: درس واحد + مراجعة الأخطاء المتكررة',
                       style: TextStyle(color: Colors.white70, fontSize: 14),
                     ),
                   ],
@@ -108,7 +144,6 @@ class HomeScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 12),
-              // قائمة بطاقات المستويات
               Expanded(
                 child: ListView.builder(
                   itemCount: levels.length,
@@ -159,15 +194,7 @@ class HomeScreen extends StatelessWidget {
                           ],
                         ),
                         trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                        onTap: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'تم اختيار مستوى ${item['code']} - قريباً نربط الدروس!',
-                              ),
-                            ),
-                          );
-                        },
+                        onTap: () => _openLevel(item['code'] as String),
                       ),
                     );
                   },
@@ -180,3 +207,4 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+ 
