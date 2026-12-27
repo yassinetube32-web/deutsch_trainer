@@ -32,21 +32,15 @@ jobs:
             flutter create --platforms=android --org com.yassine.deutschtrainer --project-name deutsch_trainer .
           fi
 
-      - name: Ensure Android SDK & NDK / Gradle compatibility
+      - name: Ensure Android SDK licenses
         run: |
-          flutter doctor -v
           yes | flutter doctor --android-licenses || true
 
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build release APK (with diagnostics on failure)
-        run: |
-          if ! flutter build apk --release; then
-            echo "=== Retrying with stacktrace for root cause ==="
-            flutter build apk --release --stacktrace || true
-            exit 1
-          fi
+      - name: Build release APK
+        run: flutter build apk --release
 
       - name: Upload APK artifact
         if: success()
@@ -54,4 +48,3 @@ jobs:
         with:
           name: deutsch-trainer-apk
           path: build/app/outputs/flutter-apk/app-release.apk
- 
